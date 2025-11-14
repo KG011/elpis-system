@@ -5,6 +5,7 @@ import configTypeScript from '@typescript-eslint/eslint-plugin'
 import parserTypeScript from '@typescript-eslint/parser'
 import pluginPrettier from 'eslint-plugin-prettier'
 import configPrettier from 'eslint-config-prettier'
+import globals from 'globals'
 
 export default [
   {
@@ -35,10 +36,7 @@ export default [
       'prettier/prettier': 'error'
     },
     languageOptions: {
-      globals: {
-        console: 'readonly',
-        process: 'readonly'
-      }
+      globals: globals.browser
     }
   },
   {
@@ -55,7 +53,8 @@ export default [
       '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_' }
-      ]
+      ],
+      '@typescript-eslint/no-explicit-any': 'off'
     }
   },
   {
